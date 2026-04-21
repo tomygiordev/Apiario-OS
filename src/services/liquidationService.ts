@@ -56,6 +56,11 @@ export async function generarLiquidacion(
     ((subtotal * comision_porcentaje) / 100).toFixed(2)
   );
   const total_a_pagar = parseFloat((subtotal - monto_comision).toFixed(2));
+  const retencion_iva = 0;
+  const retencion_iibb = 0;
+  const retencion_ganancias = 0;
+  const total_retenciones = 0;
+  const neto_final = total_a_pagar;
 
   const tambores_ids = rows.map((t) => t.id);
 
@@ -91,6 +96,11 @@ export async function generarLiquidacion(
     comision_porcentaje,
     monto_comision,
     total_a_pagar,
+    retencion_iva,
+    retencion_iibb,
+    retencion_ganancias,
+    total_retenciones,
+    neto_final,
     cantidad_tambores: rows.length,
     tambores_ids,
   };

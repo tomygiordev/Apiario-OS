@@ -64,7 +64,12 @@ export default async function PrintLiquidacion({ params }: { params: Promise<{ i
         `}</style>
       </head>
       <body>
-        <button className="btn-print no-print" onClick="window.print()">Imprimir</button>
+        <button id="print-button" className="btn-print no-print" type="button">Imprimir</button>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.getElementById('print-button')?.addEventListener('click', function () { window.print(); });",
+          }}
+        />
 
         <div className="header">
           <div>

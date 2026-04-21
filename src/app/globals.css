@@ -47,6 +47,12 @@
     box-shadow: 2px 2px 0 #D9CDBA;
   }
 
+  .stat-block-dark {
+    @apply border-bark-600;
+    background: linear-gradient(135deg, #4A3C2C 0%, #2E2518 100%);
+    box-shadow: none;
+  }
+
   .btn-primary {
     @apply bg-bark-800 text-cream px-4 py-2 text-sm font-medium transition-all;
     box-shadow: 2px 2px 0 #1A150E;

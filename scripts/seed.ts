@@ -228,7 +228,7 @@ async function run() {
   }
 
   // Tambores EN SALA (sin procesar) — varios productores
-  const enSalaData = [
+  const enSalaData: [{ id: string; productor_id: string }, string, number][] = [
     [dtes[8], 'QR-GIM-009', 0],   // hoy — productor 1
     [dtes[8], 'QR-GIM-010', 0],
     [dtes[8], 'QR-GIM-011', 0],

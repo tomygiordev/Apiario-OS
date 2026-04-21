@@ -37,8 +37,8 @@ async function getUnsyncedFromIndexedDB(): Promise<DteOfflinePayload[]> {
   const db = await openIndexedDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readonly');
-    const req = tx.objectStore(STORE_NAME).index('synced').getAll(false);
-    req.onsuccess = () => resolve(req.result);
+    const req = tx.objectStore(STORE_NAME).getAll();
+    req.onsuccess = () => resolve(req.result.filter((payload) => !payload.synced));
     req.onerror = () => reject(req.error);
   });
 }
@@ -95,6 +95,7 @@ interface UseCampoSyncReturn {
     productor_id: string;
     turno_id?: string;
     apiario_origen_id?: string;
+    fecha_emision?: string;
   }) => void;
   addQrCode: (qr_code: string) => Promise<void>;
   removeQrCode: (qr_code: string) => void;
@@ -147,9 +148,11 @@ export function useCampoSync(): UseCampoSyncReturn {
       productor_id: string;
       turno_id?: string;
       apiario_origen_id?: string;
+      fecha_emision?: string;
     }) => {
       const payload: DteOfflinePayload = {
         ...params,
+        fecha_emision: params.fecha_emision ?? new Date().toISOString(),
         qr_codes: [],
         synced: false,
         created_at: new Date().toISOString(),

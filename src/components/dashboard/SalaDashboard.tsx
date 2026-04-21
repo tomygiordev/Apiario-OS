@@ -160,19 +160,19 @@ export default function SalaDashboard() {
               </p>
             </div>
             <div className="flex gap-3">
-              <div className="stat-block border-bark-600 bg-bark-700 text-center shadow-none">
+              <div className="stat-block stat-block-dark text-center">
                 <p className="font-mono text-xl font-bold text-honey-400">{metrics?.kg_procesados_hoy.toFixed(0) ?? '—'}</p>
                 <p className="font-mono text-[9px] uppercase tracking-widest text-bark-400">Kg hoy</p>
               </div>
-              <div className="stat-block border-bark-600 bg-bark-700 text-center shadow-none">
+              <div className="stat-block stat-block-dark text-center">
                 <p className="font-mono text-xl font-bold text-cream">{metrics?.tambores_en_sala ?? '—'}</p>
                 <p className="font-mono text-[9px] uppercase tracking-widest text-bark-400">En sala</p>
               </div>
-              <div className="stat-block border-bark-600 bg-bark-700 text-center shadow-none">
+              <div className="stat-block stat-block-dark text-center">
                 <p className="font-mono text-xl font-bold text-honey-400">{metrics?.lotes_abiertos ?? '—'}</p>
                 <p className="font-mono text-[9px] uppercase tracking-widest text-bark-400">Lotes</p>
               </div>
-              <div className="stat-block border-bark-600 bg-bark-700 text-center shadow-none">
+              <div className="stat-block stat-block-dark text-center">
                 <p className="font-mono text-xl font-bold text-cream">{liquidaciones.length}</p>
                 <p className="font-mono text-[9px] uppercase tracking-widest text-bark-400">Liq. pend.</p>
               </div>
